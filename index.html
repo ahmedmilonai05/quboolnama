@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Quboolnama minor-fixes + new-collections-340 · 2026-12-20 -->
+<!-- Quboolnama final-fixes-440 · 2026-12-20 -->
 <title>Quboolnama — Luxury Wedding Invitation &amp; Nikahnama Maker</title>
 <meta name="description" content="440 designs in total — 340 luxury wedding invitation designs and 100 premium nikahnama designs — edit and download print-ready files in Bengali and English. No sign-up needed.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0%25' stop-color='%23f3e2b8'/%3E%3Cstop offset='55%25' stop-color='%23c9a86a'/%3E%3Cstop offset='100%25' stop-color='%23a8843f'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%236e2434' stroke-width='1.6'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%236e2434' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
@@ -1023,7 +1023,7 @@ button,a,.chip,.tcard .acts button{touch-action:manipulation;-webkit-tap-highlig
 </main>
 
 <footer><div class="wrap">
- <span>Quboolnama — Luxury Wedding Invitation &amp; Nikahnama Maker · 400 original designs, drawn in code; no stock artwork. Nikahnama designs are decorative keepsakes, not legal documents.</span>
+ <span>Quboolnama — Luxury Wedding Invitation &amp; Nikahnama Maker · 440 original designs, drawn in code; no stock artwork. Nikahnama designs are decorative keepsakes, not legal documents.</span>
  <span>Projects &amp; favourites are stored only in your browser, on this device.</span>
 </div></footer>
 </div>
@@ -2433,6 +2433,8 @@ function holudCouple(x,y,s,pose,p){
  return g+"</g>";}
 function holudDecor(tpl,VW,VH,p,seed,page){
  const scene=tpl.scene||0,CS=Math.min(VW/500,VH/700)*(VW>VH?.9:1),base=VH-18;
+ const det=(page==="details"||page==="rsvp");
+ const cX=det?VW*.17:VW/2,cS=det?.60:1,cY=det?base-56*CS:null;
  let g="";
  /* marigold border band */
  const band=Math.min(VW,VH)*.075;
@@ -2457,23 +2459,23 @@ function holudDecor(tpl,VW,VH,p,seed,page){
   for(let i=0;i<9;i++)q+=marigold(-52+i*13,20,8,p,i,seed+i*5);
   return q+"</g>";};
  switch(scene){
-  case 0:g+=garlandTop(VH*.07)+holudCouple(VW/2,base-92*CS,1.05*CS,"rickshaw",p);break;
-  case 1:g+=garlandTop(VH*.06)+holudCouple(VW/2,base-104*CS,1.22*CS,"swing",p);break;
+  case 0:g+=garlandTop(VH*.07)+holudCouple(det?VW*.24:cX,cY||base-92*CS,1.05*CS*cS,"rickshaw",p);break;
+  case 1:g+=garlandTop(VH*.06)+holudCouple(cX,cY||base-104*CS,1.22*CS*cS,"swing",p);break;
   case 2:g+=umbrella(VW*.16,VH*.16,.9*CS,"#c2185b")+umbrella(VW*.84,VH*.16,.9*CS,"#d98a1f")
-    +holudCouple(VW/2,base-100*CS,1.2*CS,"dance",p);break;
-  case 3:g+=`<path d="M${VW*.22} ${base} V${VH*.74} A${VW*.28} ${VH*.13} 0 0 1 ${VW*.78} ${VH*.74} V${base}" fill="none" stroke="${p[3]}" stroke-width="4"/>`
-    +holudCouple(VW/2,base-96*CS,1.18*CS,"stand",p);break;
+    +holudCouple(cX,cY||base-100*CS,1.2*CS*cS,"dance",p);break;
+  case 3:g+=det?"":`<path d="M${VW*.22} ${base} V${VH*.74} A${VW*.28} ${VH*.13} 0 0 1 ${VW*.78} ${VH*.74} V${base}" fill="none" stroke="${p[3]}" stroke-width="4"/>`
+    +holudCouple(cX,cY||base-96*CS,1.18*CS*cS,"stand",p);break;
   case 4:g+=thali(VW*.26,base-66*CS,1.0*CS)+holudCouple(VW*.68,base-84*CS,.92*CS,"stand",p)+garlandTop(VH*.07);break;
   case 5:g+=umbrella(VW*.15,VH*.17,1.0*CS,"#7c2d52")+umbrella(VW*.85,VH*.17,1.0*CS,"#2e7d5b")
     +lantern2(VW*.34,VH*.15,.95*CS)+lantern2(VW*.66,VH*.15,.95*CS)
-    +holudCouple(VW/2,base-86*CS,.98*CS,"dance",p);break;
-  case 6:g+=garlandTop(VH*.06)+garlandTop(VH*.13)+holudCouple(VW/2,base-86*CS,1.0*CS,"stand",p);break;
+    +holudCouple(cX,cY||base-86*CS,.98*CS*cS,"dance",p);break;
+  case 6:g+=garlandTop(VH*.06)+garlandTop(VH*.13)+holudCouple(cX,cY||base-86*CS,1.0*CS*cS,"stand",p);break;
   case 7:g+=`<rect x="0" y="0" width="${VW*.09}" height="${VH}" fill="#c2185b" opacity=".88"/>`
     +`<rect x="${VW*.91}" y="0" width="${VW*.09}" height="${VH}" fill="#c2185b" opacity=".88"/>`
-    +holudCouple(VW/2,base-100*CS,1.2*CS,"dance",p);break;
+    +holudCouple(cX,cY||base-100*CS,1.2*CS*cS,"dance",p);break;
   case 8:g+=thali(VW*.24,VH*.20,.82*CS)+holudCouple(VW*.60,base-92*CS,.98*CS,"rickshaw",p);break;
   default:g+=mgTree(58,base,.95*CS,p,seed,false)+mgTree(VW-58,base,.95*CS,p,seed+4,true)
-    +garlandTop(VH*.07)+holudCouple(VW/2,base-104*CS,1.22*CS,"swing",p);break;
+    +garlandTop(VH*.07)+holudCouple(cX,cY||base-104*CS,1.22*CS*cS,"swing",p);break;
  }
  return g;}
 function designDims(aspect){
@@ -2517,7 +2519,10 @@ function renderSVG(tpl,c,st,opts){
     scale (CS) — flowers/arch ornaments are never stretched, and no
     blank side bands appear. Portrait (500x700) is unchanged: sx=sy=CS=1. */
  const X=v=>+(v*sx).toFixed(1),Y=v=>+(v*sy).toFixed(1),CS=Math.sqrt(sx*sy)*(land?.86:1);
- const cl=(x,y,s,flip)=>cluster(M,X(x),Y(y),s*ds*CS,p,flip,seed);
+ const cl=(x,y,s,flip)=>{let cx2=x,cy2=y,cs2=s;
+  if(cy2>618){cy2=618;cs2*=.86;} if(cy2<64){cy2=64;cs2*=.88;}
+  if(cx2<56)cx2=56; if(cx2>444)cx2=444;
+  return cluster(M,X(cx2),Y(cy2),cs2*ds*CS,p,flip,seed);};
  if(deepOuter){decor+=`<rect width="${VW}" height="${VH}" fill="${shadeHex(p[2],-.18)}"/>`
   +`<rect width="${VW}" height="${VH}" fill="${p[2]}" opacity=".55"/>`;
   /* low-contrast damask texture outside the arch only */
@@ -2575,12 +2580,12 @@ function renderSVG(tpl,c,st,opts){
    if(tpl.ci===19)decor+=pampas(X(44),Y(300),.9*CS,false,seed+61)+pampas(X(456),Y(300),.9*CS,true,seed+63);
    geo={cx:250,top:204,bottom:604,w:356,leftX:86};break;
   case "garden":
-   decor+=cl(84,612,1.24,false)+cl(416,612,1.24,true)+cl(250,646,1.02,false)
-         +cl(166,642,.9,true)+cl(334,642,.9,false);
+   decor+=cl(84,624,1.05,false)+cl(416,624,1.05,true)+cl(250,652,.78,false)
+         +cl(166,648,.72,true)+cl(334,648,.72,false);
    decor+=cl(66,64,.78,false)+cl(434,64,.78,true);
    if(dens>1)decor+=eucalyptus(X(30),Y(430),.85*CS,160,false,seed+47)+eucalyptus(X(470),Y(430),.85*CS,200,true,seed+49);
    for(let x=64;x<=436;x+=31)decor+=bandGlyph(M,X(x),Y(678),5.4*CS,p,x);
-   geo={cx:250,top:102,bottom:552,w:364,leftX:86};break;
+   geo={cx:250,top:102,bottom:534,w:364,leftX:86};break;
   case "corners":
    decor+=cl(84,84,1.3,false)+cl(426,628,1.05,true)+cl(428,82,.9,true)+cl(66,648,.72,false);
    if(dens>1)decor+=eucalyptus(X(34),Y(330),.8*CS,165,false,seed+51)+eucalyptus(X(466),Y(330),.8*CS,195,true,seed+53);
@@ -2599,8 +2604,8 @@ function renderSVG(tpl,c,st,opts){
    decor+=cl(76,104,.82,false)+cl(76,600,.82,true)+crest(X(76),Y(350),.82*CS,p,seed)+mandala(X(76),Y(222),34*CS,p,seed+15)+mandala(X(76),Y(486),34*CS,p,seed+17);
    geo={cx:330,top:142,bottom:626,w:284,leftX:190};break;
   case "wreath":{
-   decor+=floralWreath(X(250),Y(land?138:154),86*CS*(land?.74:1),p,seed)+crest(X(250),Y(land?138:154),.8*CS*(land?.74:1),p,seed);
-   decor+=cl(64,650,land?.52:.74,false)+cl(436,650,land?.52:.74,true);
+   decor+=floralWreath(X(250),Y(land?150:154),86*CS*(land?.64:1),p,seed)+crest(X(250),Y(land?150:154),.8*CS*(land?.64:1),p,seed);
+   decor+=cl(64,650,land?.44:.74,false)+cl(436,650,land?.44:.74,true);
    geo={cx:250,top:262,bottom:614,w:356,leftX:88};break;}
   case "editorial":
    decor+=PS(`M${X(58)} ${Y(64)} V${Y(636)}`,foil,2.6)+PS(`M${X(66)} ${Y(64)} V${Y(636)}`,p[3],1.1,.8)
@@ -2673,7 +2678,8 @@ function renderSVG(tpl,c,st,opts){
  if(page==="details"||page==="rsvp"){geo.top=Math.max(96,geo.top-44);geo.bottom=Math.min(636,geo.bottom+22);}
  if(page==="save"){geo.top=Math.max(120,geo.top-18);geo.bottom=Math.min(612,geo.bottom+8);}
  if(page==="thanks"){geo.top=Math.max(124,geo.top-14);geo.bottom=Math.min(584,geo.bottom);}
- if(customScene){const cap={mughal:558,jamdani:552,dustyrose:568,holud:512}[M];
+ if(customScene){let cap={mughal:558,jamdani:552,dustyrose:568,holud:512}[M];
+  if(M==="holud")cap=[1,3,9].includes(tpl.scene)?434:([2,7].includes(tpl.scene)?464:([0,8].includes(tpl.scene)?470:488));
   geo.bottom=Math.min(geo.bottom,cap);
   if(M==="jamdani")geo.top=Math.max(geo.top,page==="main"||page==="cover"?182:150);}
  /* Bismillah sits below the top florals/crest, never under them */
@@ -2690,11 +2696,11 @@ function renderSVG(tpl,c,st,opts){
   geo.cx*=sx;geo.leftX=(geo.leftX||88)*sx;geo.w*=sx;
   geo.top=Math.max(land?64:64,geo.top*sy-(land?18:0));
   geo.bottom=Math.min(VH-(land?44:44),geo.bottom*sy+(land?18:10));
-  if(customScene&&land)geo.bottom=Math.min(geo.bottom,VH*(M==="holud"?.76:M==="mughal"?.78:.84));
+  if(customScene&&land)geo.bottom=Math.min(geo.bottom,VH*(M==="holud"?([1,3,9].includes(tpl.scene)?.60:([2,7].includes(tpl.scene)?.66:.72)):M==="mughal"?.78:.84));
   if(customScene&&M==="jamdani"&&land)geo.top=Math.max(geo.top,VH*.24);}
  const qrBox=land?(qrNikah?62:70):(qrNikah?76:88);
- const qrTop=qrHere?(land?VH-qrBox-66:(qrNikah?464:480)):0;
- const qrCapY=qrHere?(land?VH-52:(qrNikah?576:588)):0;
+ const qrTop=qrHere?(land?VH-qrBox-66:Math.min(VH-qrBox-84,(qrNikah?464:480)*sy)):0;
+ const qrCapY=qrHere?(land?VH-52:qrTop+qrBox+(qrNikah?36:20)):0;
  if(qrHere)geo.bottom=Math.min(geo.bottom,qrTop-12);
  const align=tpl.layout==="editorial"?"left":st.align;
  const tx=align==="left"?geo.leftX:(align==="right"?geo.cx+geo.w/2:geo.cx);
@@ -2775,7 +2781,7 @@ function renderSVG(tpl,c,st,opts){
  if(c.show.family)wrapText(c.family,wrapCh).forEach(l=>add(l,15.5,fb,{gap:2,field:"family"}));
  wrapText(c.invite,wrapCh+2).forEach(l=>add(l,15.5,fb,{gap:2,fill:dark?inkText:"#5c5245",field:"invite"}));
  addNames(1,6);
- lines.push({divider:true,gap:10});
+ lines.push({divider:true,gap:10,before:6});
  if(c.show.message)wrapText(c.message,wrapCh+2).forEach(l=>add(l,15,fb,{italic:!bn,gap:2,field:"message"}));
  if(dateParts(c))lines.push({triptych:true,gap:10});
  else{add(c.date,21,fd,{gap:3,ls:bn?0:1,kind:"display",field:"date"});
@@ -3438,9 +3444,9 @@ function nikahSafe(d,H){
  if(d.fi===3&&d.frame===1)top=158;
  if(d.fi===3&&d.frame===2)w=400;
  if(d.fi===3&&d.frame===3)w=392;
- if(d.fi===4&&d.frame===0)top=236;
+ if(d.fi===4&&d.frame===0)top=204;
  if(d.fi===4&&d.frame===2){top=150;w=384;}
- if(d.fi===4&&d.frame===3)top=196;
+ if(d.fi===4&&d.frame===3)top=164;
  if(d.fi===5){top=118;bottom=H-168;w=404;}
  if(H<700){top=d.fi===4&&d.frame===0?138:Math.min(top,124);bottom=Math.min(bottom,H-118);}
  return {top,bottom,w};
@@ -3468,8 +3474,8 @@ function renderNikahCover(d,c,st,W,H,uid,p,foil){
  const nameSize=fitSize((c.bride||"")+" & "+(c.groom||""),38,W-(W>H?150:196),"script");
  const halo=` stroke="${deep}" stroke-width="3" stroke-opacity=".72" paint-order="stroke" stroke-linejoin="round"`;
  const covOv=f=>textOv(st,f);let text=`<text x="${cx}" y="${Math.max(64,H*.13)}" text-anchor="middle" font-family="${fontStack("Amiri")}" font-size="${Math.min(34,Math.max(24,H*.042))}" fill="${gold}"${halo}>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</text>`
-  +(covOv("title").hidden?"":editHit("title",cx-170,H*.70-30,340,44)+`<text x="${cx}" y="${H*.70}" text-anchor="middle" transform="translate(${covOv("title").dx||0} ${covOv("title").dy||0}) rotate(${covOv("title").rot||0} ${cx} ${H*.70})${ovFlipTf(covOv("title"),cx,H*.70)}" font-family="${fontStack(covOv("title").font||d.fd)}" font-size="${25*(covOv("title").size||1)}" letter-spacing="${7+(covOv("title").ls||0)}"${ovTextAttrs(covOv("title"),deep,3,ivory)}${covOv("title").bold?' font-weight="700"':""}${covOv("title").italic?' font-style="italic"':""}${editAttrs("title",covOv("title").font||d.fd,covOv("title").color||ivory)}>${esc(ovCaseText(c.title||"NIKAHNAMA",covOv("title"),true))}</text>`)
-  +(covOv("names").hidden?"":editHit("names",cx-200,H*.70+58-nameSize-6,400,nameSize*1.5)+`<text x="${cx}" y="${H*.70+58}" text-anchor="middle" transform="translate(${covOv("names").dx||0} ${covOv("names").dy||0}) rotate(${covOv("names").rot||0} ${cx} ${H*.70+58})${ovFlipTf(covOv("names"),cx,H*.70+58)}" font-family="${fontStack(covOv("names").font||(bnCover?"Noto Serif Bengali":"Great Vibes"))}" font-size="${nameSize*(covOv("names").size||1)}"${ovTextAttrs(covOv("names"),deep,3,gold)}${covOv("names").bold?' font-weight="700"':""}${covOv("names").italic?' font-style="italic"':""}${editAttrs("names",covOv("names").font||(bnCover?"Noto Serif Bengali":"Great Vibes"),covOv("names").color||gold)}>${esc(ovCaseText(c.bride+" & "+c.groom,covOv("names"),false))}</text>`)
+  +(covOv("title").hidden?"":editHit("title",cx-170,H*.70-30,340,44)+`<text x="${cx}" y="${H*.70}" text-anchor="middle" transform="translate(${covOv("title").dx||0} ${covOv("title").dy||0}) rotate(${covOv("title").rot||0} ${cx} ${H*.70})${ovFlipTf(covOv("title"),cx,H*.70)}" font-family="${fontStack(covOv("title").font||(st.fdExplicit?st.fd:d.fd))}" font-size="${27*(covOv("title").size||1)}" letter-spacing="${7+(covOv("title").ls||0)}"${ovTextAttrs(covOv("title"),deep,3,ivory)}${covOv("title").bold?' font-weight="700"':""}${covOv("title").italic?' font-style="italic"':""}${editAttrs("title",covOv("title").font||(st.fdExplicit?st.fd:d.fd),covOv("title").color||ivory)}>${esc(ovCaseText(c.title||"NIKAHNAMA",covOv("title"),true))}</text>`)
+  +(covOv("names").hidden?"":editHit("names",cx-200,H*.70+58-nameSize-6,400,nameSize*1.5)+`<text x="${cx}" y="${H*.70+58}" text-anchor="middle" transform="translate(${covOv("names").dx||0} ${covOv("names").dy||0}) rotate(${covOv("names").rot||0} ${cx} ${H*.70+58})${ovFlipTf(covOv("names"),cx,H*.70+58)}" font-family="${fontStack(covOv("names").font||(bnCover?"Noto Serif Bengali":(st.fdExplicit?st.fd:"Great Vibes")))}" font-size="${nameSize*(covOv("names").size||1)}"${ovTextAttrs(covOv("names"),deep,3,gold)}${covOv("names").bold?' font-weight="700"':""}${covOv("names").italic?' font-style="italic"':""}${editAttrs("names",covOv("names").font||(bnCover?"Noto Serif Bengali":(st.fdExplicit?st.fd:"Great Vibes")),covOv("names").color||gold)}>${esc(ovCaseText(c.bride+" & "+c.groom,covOv("names"),false))}</text>`)
   +dividerSVG(0,cx,H*.70+92,220,[deep,ivory,gold,gold,p[4]],113)
   +(covOv("date").hidden?"":editHit("date",cx-180,H*.70+132-26,360,40)+`<text x="${cx}" y="${H*.70+132}" text-anchor="middle" transform="translate(${covOv("date").dx||0} ${covOv("date").dy||0}) rotate(${covOv("date").rot||0} ${cx} ${H*.70+132})${ovFlipTf(covOv("date"),cx,H*.70+132)}" font-family="${fontStack(covOv("date").font||"Cormorant Garamond")}" font-size="${19*(covOv("date").size||1)}" letter-spacing="${2+(covOv("date").ls||0)}"${ovTextAttrs(covOv("date"),deep,3,ivory)}${covOv("date").bold?' font-weight="700"':""}${covOv("date").italic?' font-style="italic"':""}${editAttrs("date",covOv("date").font||"Cormorant Garamond",covOv("date").color||ivory)}>${esc(ovCaseText(c.date,covOv("date"),false))}</text>`)
   +(c.hijri&&!covOv("hijri").hidden?editHit("hijri",cx-150,H*.70+160-22,300,36)+`<text x="${cx}" y="${H*.70+160}" text-anchor="middle" transform="translate(${covOv("hijri").dx||0} ${covOv("hijri").dy||0}) rotate(${covOv("hijri").rot||0} ${cx} ${H*.70+160})${ovFlipTf(covOv("hijri"),cx,H*.70+160)}" font-family="${fontStack(covOv("hijri").font||"Cormorant Garamond")}" font-size="${16*(covOv("hijri").size||1)}"${ovTextAttrs(covOv("hijri"),deep,3,gold)}${covOv("hijri").bold?' font-weight="700"':""}${covOv("hijri").italic?' font-style="italic"':""}${editAttrs("hijri",covOv("hijri").font||"Cormorant Garamond",covOv("hijri").color||gold)}>${esc(ovCaseText(c.hijri,covOv("hijri"),false))}</text>`:"");
@@ -3501,8 +3507,8 @@ function renderNikahSVG(d,c,st,opts){
   const sigCount=[2,4,6].includes(+c.signCount)?+c.signCount:4;
   const sigRows=Math.ceil(sigCount/2);
   const sigRowH=land?34:(H<700?36:52);
-  const sigPanelH=(sigRows-1)*sigRowH+(land?60:(H<700?64:76));
-  const sigBottomLimit=(d.fi===2&&d.frame===3)?H-92:H-(land?80:72);
+  const sigPanelH=(sigRows-1)*sigRowH+(land?68:(H<700?72:84));
+  const sigBottomLimit=(d.fi===2&&d.frame===3)?H-100:H-(land?92:96);
   const sigTop=sigBottomLimit-sigPanelH+34;
   /* body text (date / Hijri / venue) always ends above the signature
      panel with a clear gap — the panel can never cover it, even at 5S */
@@ -3519,7 +3525,7 @@ function renderNikahSVG(d,c,st,opts){
    add(verse.ref,10.5,fb,{caps:true,ls:2.6,gap:8,fill:accentText,back:true,field:"verseRef"});}
   const titleFont=bn?"Noto Serif Bengali":(st.fdExplicit?fd:(st.fhExplicit?fh:d.fd));
   const titleScript=["Great Vibes","Pinyon Script"].includes(titleFont);
-  add(c.title||"Nikahnama",bn?26:(titleScript?34:22),titleFont,{caps:!bn&&!titleScript,ls:(bn||titleScript)?0:4,gap:6,fill:accentText,field:"title",back:true});
+  add(c.title||"Nikahnama",bn?28:(titleScript?44:25),titleFont,{caps:!bn&&!titleScript,ls:(bn||titleScript)?0:4,gap:6,fill:accentText,field:"title",back:true});
   items.push({divider:true,gap:10});
   wrapAdd("With gratitude to Allah, this certificate records the marriage of the bride and groom named below, solemnised according to the Qur'an and Sunnah in the presence of witnesses, with mutual consent.",
    14.5,"Cormorant Garamond",Math.floor(textW/7.6),{gap:1,field:"intro"});
@@ -3540,7 +3546,7 @@ function renderNikahSVG(d,c,st,opts){
   if(c.groomUR)add(c.groomUR,21,"Noto Nastaliq Urdu",{gap:4,before:6,fill:accentText,field:"groomUR",lhf:2.35});
   if(c.showParents)wrapAdd(c.groomParents,13.5,"Cormorant Garamond",Math.floor(textW/7.4),{italic:true,gap:1,field:"groomParents"});
   }
-  if(c.couple&&(d.fi===4||d.fi===9||opts.coupleAny))items.push({couple:true,size:land?30:(smallH?38:78),gap:2,before:6});
+  if(c.couple&&(d.fi===4||d.fi===9||opts.coupleAny))items.push({couple:true,size:land?30:(smallH?38:62),gap:2,before:6});
   if(land){items.push({meta:true,field:"date",size:56,gap:2,before:8});}
   else{
   add(c.date,19,fd,{gap:2,before:6,ls:bn?0:.6,kind:"display",field:"date",back:true});
@@ -3638,7 +3644,7 @@ function renderNikahSVG(d,c,st,opts){
   const itemsHtml=__nparts.sort((a,b)=>a.z-b.z).map(x=>x.html).join("");
   /* signatures: paper backing panel keeps labels clear of ornament */
    const count=sigCount;
-  sigBack=`<rect x="76" y="${sigTop-34}" width="${W-152}" height="${sigPanelH}" class="sig-panel" rx="16" fill="${p[0]}" fill-opacity=".94" stroke="${p[3]}" stroke-width="1.1" stroke-opacity=".55"/>`;
+  sigBack=`<rect x="76" y="${sigTop-34}" width="${W-152}" height="${sigPanelH}" class="sig-panel" rx="16" fill="${p[0]}" fill-opacity=".97" stroke="${p[3]}" stroke-width="1.1" stroke-opacity=".55"/>`;
   const inset=c.thumbprint?142:104,cellW=(W-inset*2-28)/2;
   let sig="";
   for(let i=0;i<count;i++){
@@ -3650,7 +3656,7 @@ function renderNikahSVG(d,c,st,opts){
     sig+=`<g transform="translate(${ovN.dx||0} ${ovN.dy||0}) rotate(${ovN.rot||0} ${x0+cellW/2} ${ly-8})${ovFlipTf(ovN,x0+cellW/2,ly-8)}">${sigNameEl}</g>`;
     for(let di=1;di<=(ovN.dup||0);di++)sig+=`<g transform="translate(${di*12} ${di*12})" opacity=".92">${sigNameEl}</g>`;}}
    sig+=PS(`M${x0} ${ly} H${x0+cellW}`,p[2],1.5);
-   if(!ovL.hidden){const sigLabelEl=`<text x="${x0+cellW/2}" y="${ly+17}" text-anchor="middle" font-family="${fontStack(ovL.font||fb)}" font-size="${11*(ovL.size||1)}" letter-spacing="${(bn?0:2.2)+(ovL.ls||0)}"${ovTextAttrs(ovL,p[0],3,p[1])}${ovL.bold?' font-weight="700"':""}${ovL.italic?' font-style="italic"':""}${editAttrs("sigLabel_"+i,ovL.font||fb,ovL.color||p[1],ovL.italic)}>${esc(ovCaseText(s.label||"",ovL,!bn))}</text>`;
+   if(!ovL.hidden){const sigLabelEl=`<text x="${x0+cellW/2}" y="${ly+17}" text-anchor="middle" font-family="${fontStack(ovL.font||fb)}" font-size="${11.5*(ovL.size||1)}" letter-spacing="${(bn?0:1.8)+(ovL.ls||0)}"${ovTextAttrs(ovL,p[0],3,p[1])}${ovL.bold?' font-weight="700"':""}${ovL.italic?' font-style="italic"':""}${editAttrs("sigLabel_"+i,ovL.font||fb,ovL.color||p[1],ovL.italic)}>${esc(ovCaseText(s.label||"",ovL,!bn))}</text>`;
     sig+=editHit("sigLabel_"+i,x0-4,ly+1,cellW+8,24)
      +`<g transform="translate(${ovL.dx||0} ${ovL.dy||0}) rotate(${ovL.rot||0} ${x0+cellW/2} ${ly+17})${ovFlipTf(ovL,x0+cellW/2,ly+17)}">${sigLabelEl}</g>`;
     for(let di=1;di<=(ovL.dup||0);di++)sig+=`<g transform="translate(${di*12} ${di*12})" opacity=".92">${sigLabelEl}</g>`;}
@@ -3750,7 +3756,8 @@ function showView(v){
 function favBtn(id){return `<button class="fav ${favourites.has(id)?"on":""}" data-fav="${id}" aria-label="Save to favourites" title="Favourite">${favourites.has(id)?"♥":"♡"}</button>`;}
 function cardHTML(t,fnLabel){
  const meta=templateMeta(t);
- const fn=fnLabel||(typeof galFnLabel!=="undefined"?galFnLabel:"");
+ let fn=fnLabel||(typeof galFnLabel!=="undefined"?galFnLabel:"");
+ if(t.ci===33&&(!fn||fn==="Wedding"))fn="Gaye Holud"; /* Holud designs default to Gaye Holud wording everywhere */
  const pageBadge=fn==="Nikah"?"1 page":"4 pages";
  const badges=fn?[fn+" card",pageBadge,...meta.badges.slice(1)]:meta.badges;
  const cardContent=fn&&typeof functionContent==="function"?functionContent(fn,SAMPLE_EN):SAMPLE_EN;
@@ -3797,7 +3804,8 @@ function markRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,24);stor
 function buildHome(){
  const picks=[CURATED[0],CURATED[53],CURATED[121]];
  const heroSample=Object.assign({},SAMPLE_EN,{bride:"Your Name",groom:"",rsvp:"RSVP · 01XXX XXXXXX"});
- $("#showcase").innerHTML=picks.map(t=>`<div class="sc" data-preview="${t.id}" role="button" tabindex="0" aria-label="Preview ${esc(t.name)}">${renderSVG(t,heroSample,defaultStyle(t))}</div>`).join("");
+ $("#showcase").innerHTML=picks.map(t=>{const hs=defaultStyle(t);hs.fd="Great Vibes";hs.fdExplicit=true;
+  return `<div class="sc" data-preview="${t.id}" role="button" tabindex="0" aria-label="Preview ${esc(t.name)}">${renderSVG(t,heroSample,hs)}</div>`;}).join("");
  bindCards($("#showcase"));
  $("#collGrid").innerHTML=COLLECTIONS.map(c=>`<button class="coll-card" data-coll="${esc(c.name)}">
   <span class="dots">${c.p.slice(0,4).map(x=>`<i style="background:${x}"></i>`).join("")}</span>
@@ -3836,9 +3844,15 @@ function buildGalleryControls(){
   applyFilters(true);});
  buildFilterChips();
   const qb=$("#quizBtn");if(qb)qb.onclick=openQuiz;
-  ["q","fColl","fStyle","fColor","fFunction","fSort"].forEach(id=>{
+  ["q","fStyle","fColor","fFunction","fSort"].forEach(id=>{
   $("#"+id).addEventListener("input",()=>applyFilters(true));
   if(id!=="q")$("#"+id).addEventListener("change",()=>applyFilters(true));});
+ /* choosing a collection clears conflicting search/colour/style/function
+    filters (same as a Collections card click) so it never shows 0 of 0 */
+ const collChosen=()=>{if($("#fColl").value){$("#q").value="";$("#fStyle").value="";
+   $("#fColor").value="";$("#fFunction").value="";galFavOnly=false;}applyFilters(true);};
+ $("#fColl").addEventListener("input",collChosen);
+ $("#fColl").addEventListener("change",collChosen);
  $("#fReset").onclick=resetFilters;$("#emptyReset").onclick=resetFilters;
  watchSentinel("galSentinel",()=>galShown<galList.length,()=>{galShown+=24;renderGallery();});
 }
@@ -3933,6 +3947,7 @@ function openPreview(id,fn,opts){
  const t=tplById(id);markRecent(id);
  fn=fn||((opts&&opts.own&&isNikahContent(cur.content))?"Nikah"
    :(typeof galFnLabel!=="undefined"&&!$("#viewGallery").classList.contains("hidden")?galFnLabel:""));
+ if(t.ci===33&&(!fn||fn==="Wedding")&&!(opts&&opts.own))fn="Gaye Holud";
  /* gallery/quiz preview never inherits the edited project: wedding shows
     the default 4-page sample, Nikah the one-page sample. Only the
     editor's own Full preview (opts.own) shows the user's words. */
@@ -4107,19 +4122,35 @@ function openEditor(id,fn,fromGallery){
     keeps the current project untouched. */
  if(fromGallery&&typeof applyFunctionWording==="function"){
   if(typeof closeInline==="function")closeInline(true);
-  const keep={};["bride","groom","date","day","time","venue","address","city",
-   "host","family","message","rsvp","dressCode","parking","mapNote","qrLink","qrCaption"]
-   .forEach(k=>keep[k]=cur.content[k]);
-  keep.eventsList=JSON.parse(JSON.stringify(cur.content.eventsList||[]));
   const tpl0=id?tplById(id):null;
   const fnEff=(!fn||fn==="Wedding")&&tpl0&&tpl0.ci===33?"Gaye Holud":(fn||"Wedding");
-  applyFunctionWording(fnEff);
-  Object.assign(cur.content,keep);
-  if(tpl0&&tpl0.ci===33&&(!cur.content.dressCode||/Elegant festive/.test(cur.content.dressCode)))
-   cur.content.dressCode="Dress code · Yellow & Magenta";
-  curPage=(fnEff==="Nikah")?"main":"cover";}
+  /* switching design keeps the user's edited event/heading/fonts: only an
+     explicit function-filter choice (galFnLabel) or an untouched project
+     takes the template's function default */
+  const knownHeadings=new Set([...Object.values(FUNCTION_WORDING),...Object.values(FUNCTION_WORDING_BN)].map(w=>w.heading));
+  const editedWording=!!cur.content._fnTouched||(cur.content.heading&&!knownHeadings.has(cur.content.heading));
+  const explicitFn=!!fn&&typeof galFnLabel!=="undefined"&&galFnLabel===fn;
+  if(editedWording&&!explicitFn){
+   if(!suitePages(cur.content).some(x=>x[0]===curPage))curPage=suitePages(cur.content)[0][0];
+  }else{
+   const keep={};["bride","groom","date","day","time","venue","address","city",
+    "host","family","message","rsvp","dressCode","parking","mapNote","qrLink","qrCaption"]
+    .forEach(k=>keep[k]=cur.content[k]);
+   keep.eventsList=JSON.parse(JSON.stringify(cur.content.eventsList||[]));
+   applyFunctionWording(fnEff);
+   Object.assign(cur.content,keep);
+   if(tpl0&&tpl0.ci===33&&(!cur.content.dressCode||/Elegant festive/.test(cur.content.dressCode)))
+    cur.content.dressCode="Dress code · Yellow & Magenta";
+   curPage=(fnEff==="Nikah")?"main":"cover";}}
  else if(fn&&typeof applyFunctionWording==="function")applyFunctionWording(fn);
- if(id&&id!==cur.tplId){cur.tplId=id;cur.style=defaultStyle(tplById(id));markRecent(id);}
+ if(id&&id!==cur.tplId){
+  const oldStyle=cur.style,oldDef=defaultStyle(tplById(cur.tplId));
+  cur.tplId=id;cur.style=defaultStyle(tplById(id));markRecent(id);
+  /* user-chosen fonts survive a design switch; design colours/ornament change */
+  if(oldStyle.fdExplicit){cur.style.fd=oldStyle.fd;cur.style.fdExplicit=true;}
+  if(oldStyle.fhExplicit){cur.style.fh=oldStyle.fh;cur.style.fhExplicit=true;}
+  if(oldStyle.fb&&oldDef.fb&&oldStyle.fb!==oldDef.fb)cur.style.fb=oldStyle.fb;
+  if(oldStyle.textOv&&Object.keys(oldStyle.textOv).length)cur.style.textOv=oldStyle.textOv;}
  $("#projName").value=cur.projName;
  $("#edBack").textContent="← Gallery";
  buildPanel();showView("editor");renderCanvas();pushHist();saveAuto();
@@ -4231,7 +4262,10 @@ function updateSizeLabel(){
  const el=$("#sizeLabel");if(!el)return;const info=sizeInfo(mode);
  el.textContent="Preview size: "+info.label+" · "+(info.inW===info.inH?"Square":info.orientation==="horizontal"?"Horizontal":"Vertical")+" · "+info.pxW+" × "+info.pxH+" px"+(info.print?" at 300 DPI":" · digital size")+" · whole design fits — nothing cropped";
  el.dataset.orientation=info.orientation;
- el.dataset.sizeKey=info.key;}
+ el.dataset.sizeKey=info.key;
+ const dp=$("#nDlPNG"),dj=$("#nDlJPG");
+ if(dp)dp.textContent="Download PNG"+(info.print?" (300 DPI)":"");
+ if(dj)dj.textContent="Download JPG"+(info.print?" (300 DPI)":"");}
 function setPreviewSize(key,w,h){
  if(mode==="nikah"){nikSizeKey=key;if(w)nikCustom={w,h};}
  else{invSizeKey=key;if(w)invCustom={w,h};}
@@ -4638,7 +4672,12 @@ function openNikahPreview(id){
 }
 function openNikahEditor(id){
  mode="nikah";if(typeof deselectText==="function")deselectText();multiMode=false;if(typeof syncMultiBtn==="function")syncMultiBtn();
- if(id&&id!==curN.designId){curN.designId=id;curN.style=nikahDefaultStyle(nikById(id));
+ if(id&&id!==curN.designId){const os=curN.style,od=nikahDefaultStyle(nikById(curN.designId));
+  curN.designId=id;curN.style=nikahDefaultStyle(nikById(id));
+  if(os.fdExplicit){curN.style.fd=os.fd;curN.style.fdExplicit=true;}
+  if(os.fhExplicit){curN.style.fh=os.fh;curN.style.fhExplicit=true;}
+  if(os.fb&&od.fb&&os.fb!==od.fb)curN.style.fb=os.fb;
+  if(os.textOv&&Object.keys(os.textOv).length)curN.style.textOv=os.textOv;
   if(nikById(id).fi===5&&curN.content.page!=="cover")curN.content.page="inner";}
  $("#projName").value=curN.projName;
  $("#edBack").textContent="← Nikahnama designs";
@@ -4753,8 +4792,8 @@ function buildNikahPanel(){
   <div class="row2 hidden" id="nCustomRow">
    <div class="field"><label for="nx_cw">Custom width (inches)</label><input type="number" id="nx_cw" min="1" max="36" step="0.25" value="8"></div>
    <div class="field"><label for="nx_ch">Custom height (inches)</label><input type="number" id="nx_ch" min="1" max="48" step="0.25" value="12"></div></div>
-  <button class="btn" id="nDlPNG">Download PNG (300 DPI)</button>
-  <button class="btn ghost" id="nDlJPG">Download JPG (300 DPI)</button>
+  <button class="btn" id="nDlPNG">Download PNG${sizeInfo("nikah").print?" (300 DPI)":""}</button>
+  <button class="btn ghost" id="nDlJPG">Download JPG${sizeInfo("nikah").print?" (300 DPI)":""}</button>
   <button class="btn ghost" id="nDlPDF">Download PDF (exact size)</button>
   <p class="note">The design adapts to the chosen size without distortion, including square 5S and small 3R. PDF uses the exact physical page size. Output is RGB; professional CMYK conversion is not claimed.</p>
   <p class="note"><b>Decorative keepsake certificate — not a legal marriage document.</b></p>
@@ -5468,7 +5507,8 @@ function selectText(field,label,edit,additive){
  if(additive){
   closeInline(true);
   if(selFields.includes(field)){selFields=selFields.filter(f=>f!==field);
-   selField=selFields[selFields.length-1]||null;}
+   selField=selFields[selFields.length-1]||null;
+   if(selField)selLabel=editLabel(selField);}
   else{selFields.push(field);selField=field;selLabel=label||editLabel(field);}
   if(!selFields.length){deselectText();return;}
   captureSelDef();buildSelTab();positionHover(null);positionSel();return;
@@ -5654,7 +5694,7 @@ function functionContent(fn,base){
  return out;}
 function applyFunctionWording(fn){
  const w=FUNCTION_WORDING[fn];if(!w)return;
- if(typeof applyEventWording==="function")applyEventWording(w.event);
+ if(typeof applyEventWording==="function")applyEventWording(w.event,true);
  else{Object.assign(cur.content,w,{function:fn});
   cur.content.show=Object.assign({},cur.content.show,{event:true});}
  /* function default pages: Nikah one page, everything else the
@@ -5680,8 +5720,9 @@ const EVENT_TO_FUNCTION={"Wedding Ceremony":"Wedding","Wedding Celebration":"Wed
  "গায়ে হলুদ":"Gaye Holud","মেহেদি":"Mehndi","বৌভাত":"Reception"};
 /* Editor EVENT change rewrites heading + invitation message + cover note +
    closing + details heading in the card's language, not just the eyebrow. */
-function applyEventWording(value){
+function applyEventWording(value,fromTemplate){
  const fn=EVENT_TO_FUNCTION[String(value||"").trim()];if(!fn)return false;
+ if(!fromTemplate)cur.content._fnTouched=true;
  const bn=hasBN((cur.content.heading||"")+(cur.content.invite||"")+(cur.content.coverNote||""));
  const w=bn?FUNCTION_WORDING_BN[fn]:FUNCTION_WORDING[fn];
  Object.assign(cur.content,w,{function:fn});
@@ -6054,7 +6095,7 @@ function openQuiz(){
    <div class="quiz-results">${picks.map(t=>cardHTML(t,quizAnswers.fn||"")).join("")}</div>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
    <button class="btn ghost" id="quizAgain">Retake quiz</button>
-   <button class="btn ghost" id="quizBrowse">Browse all 300</button></div></div>`;
+   <button class="btn ghost" id="quizBrowse">Browse all 340 designs</button></div></div>`;
    $("#mClose").onclick=closeModal;
    $("#quizAgain").onclick=openQuiz;
    $("#quizBrowse").onclick=()=>{closeModal();showView("gallery");};
